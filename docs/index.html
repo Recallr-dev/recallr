@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recallr</title>
+<meta name="claude:search" content="Landing page for Recallr, a private memory of everything seen and heard on a Windows PC. Graphite and black with a fine dot grid, one vivid orange, a huge extended wordmark, a product video, numbered feature cards with recorded GIFs, a dotted timeline, a storage calculator drawn in dots and a window picker that shows what is never recorded. A premium dark tech product site.">
+<link rel="icon" href="media/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Recallr: the dot matrix. Same world as the app (DESIGN.md). One palette in both themes. */
+:root{
+  color-scheme:dark;
+  --bg:oklch(0.14 0.003 270);
+  --bg2:oklch(0.19 0.004 270);
+  --card:oklch(0.2 0.004 270);
+  --card2:oklch(0.24 0.004 270);
+  --ink:oklch(0.97 0.002 270);
+  --soft:oklch(0.72 0.004 270);
+  --dim:oklch(0.6 0.004 270);
+  --line:oklch(1 0 0 / 0.09);
+  --dot:oklch(1 0 0 / 0.07);
+  --orange:oklch(0.68 0.21 38);
+  --orange-soft:oklch(0.68 0.21 38 / 0.18);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --sans:Archivo,"Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:400;letter-spacing:-0.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,64px)}
+.grey{color:var(--dim)}
+h3{font-size:19px;font-weight:500;margin-bottom:4px;letter-spacing:-0.01em}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--orange-soft)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.band{padding-block:clamp(64px,9vw,140px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:52ch;margin-top:20px}
+.note{font-size:14px;color:var(--dim)}
+/* The ground: a fine dot grid over graphite. */
+.dots{background:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.3px) 0 0/8px 8px}
+.num{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+kbd{display:inline-block;min-width:26px;height:26px;padding:0 8px;border-radius:8px;font:500 13px/25px var(--sans);text-align:center;background:var(--card2);box-shadow:inset 0 -1px 0 oklch(0 0 0 / 0.4),0 0 0 1px var(--line);color:var(--ink)}
+
+/* Pills with a round arrow, as on the reference; round icon buttons. */
+.pill{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 22px 0 6px;border:0;border-radius:999px;background:oklch(1 0 0 / 0.06);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:500;cursor:pointer;transition:background-color 150ms ease,transform 150ms var(--ease-out)}
+.pill .ar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);flex:none}
+.pill .ar svg{width:18px;height:18px}
+.pill small{display:block;font-size:12px;opacity:.8;font-weight:400;line-height:1.1}
+.pill span{line-height:1.15}
+.pill.hot{background:var(--orange);box-shadow:none;color:oklch(0.99 0 0)}
+.pill.hot .ar{background:oklch(0.99 0 0);color:var(--orange)}
+.pill:active{transform:scale(0.97)}
+@media(hover:hover){.pill:hover{background:oklch(1 0 0 / 0.11)}.pill.hot:hover{background:oklch(0.72 0.21 40)}}
+.round{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:oklch(0.2 0.004 270 / 0.8);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;cursor:pointer;transition:background-color 150ms ease}
+.round svg{width:18px;height:18px}
+.round.hot{background:var(--orange);box-shadow:none;color:oklch(0.99 0 0)}
+@media(hover:hover){.round:hover{background:var(--card2)}.round.hot:hover{background:oklch(0.72 0.21 40)}}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- top: the mark on the left, round buttons on the right, fixed */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;height:84px;padding:0 max(4vw,16px);pointer-events:none}
+nav>*{pointer-events:auto}
+/* Once the page scrolls, the bar gets a solid ground so it never sits on top of text. */
+nav{transition:background-color 200ms ease,box-shadow 200ms ease}
+nav.solid{pointer-events:auto;background:oklch(0.14 0.003 270 / 0.92);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-weight:300;font-stretch:125%;letter-spacing:0.04em;font-size:15px}
+.brand img{width:40px;height:40px;border-radius:11px}
+nav .links{display:flex;gap:6px;margin-right:6px}
+nav .links a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--soft);font-size:15px;background:oklch(0.2 0.004 270 / 0.75);box-shadow:inset 0 0 0 1px var(--line)}
+@media(hover:hover){nav .links a:hover{color:var(--ink)}}
+@media(max-width:900px){nav .links{display:none}}
+
+/* ---- hero: grey light from above, the statement, the film, and the huge word */
+.hero{position:relative;overflow:hidden;padding:120px max(4vw,16px) 0;background:radial-gradient(circle at 1px 1px,oklch(1 0 0 / 0.08) 1px,transparent 1.3px) 0 0/8px 8px,radial-gradient(90% 80% at 30% 0%,oklch(0.42 0.003 270),oklch(0.2 0.003 270) 60%,var(--bg))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;max-width:1280px;margin:0 auto}
+@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}.statement{order:-1}}
+.statement{padding-bottom:12px}
+.statement h1{font-size:clamp(34px,3.6vw,52px)}
+.statement p{color:var(--soft);margin-top:18px;max-width:40ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.film{position:relative;border-radius:22px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 30px 80px oklch(0 0 0 / 0.5);aspect-ratio:980/700}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film figcaption{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:oklch(0.12 0.003 270 / 0.85);color:var(--soft);font-size:13px}
+.film .toggle{position:absolute;right:14px;bottom:10px}
+.word{display:block;margin:clamp(28px,5vw,64px) auto 0;max-width:1400px;font-weight:200;font-stretch:125%;font-size:clamp(56px,14.6vw,226px);line-height:0.8;letter-spacing:-0.04em;text-align:center;white-space:nowrap;color:oklch(0.97 0.002 270 / 0.96);transform:translateY(12%)}
+.word b{font-weight:200;color:var(--orange)}
+
+/* ---- AI search */
+.ai-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.ai-wrap{grid-template-columns:minmax(0,1fr)}}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;color:var(--soft)}
+.ticks li{position:relative;padding-left:22px}
+.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.ai-shot{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 80px oklch(0 0 0 / 0.5);transition:transform 300ms var(--ease-out)}
+.ai-shot img{display:block;width:100%}
+.ai-shot figcaption{position:absolute;left:14px;bottom:12px;padding:6px 12px;border-radius:999px;background:oklch(0.12 0.003 270 / 0.85);color:var(--soft);font-size:13px}
+@media(hover:hover){.ai-shot:hover{transform:translateY(-4px)}}
+
+/* ---- plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform 250ms var(--ease-out),box-shadow 250ms ease}
+@media(hover:hover){.plan:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px oklch(1 0 0 / 0.18),0 20px 50px oklch(0 0 0 / 0.35)}}
+.plan.current{box-shadow:inset 0 0 0 2px var(--orange)}
+.plan h3{font-weight:200;font-stretch:125%;font-size:30px;letter-spacing:-0.02em;margin:6px 0 0}
+.plan .price{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}
+.plan .price small{font-size:15px;font-weight:400;color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:9px;color:var(--soft);font-size:16px}
+.plan li{position:relative;padding-left:18px}
+.plan li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.plan .badge{position:absolute;right:18px;top:18px;padding:5px 11px;border-radius:999px;background:oklch(1 0 0 / 0.07);font-size:13px;color:var(--soft)}
+.plan.current .badge{background:var(--orange);color:oklch(0.99 0 0)}
+.plan .pill{margin-top:auto;align-self:flex-start}
+/* ---- features: numbered dark cards, each with its moving picture */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 14px 22px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.card .txt{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:6px;padding:0 10px}
+.card .txt h3,.card .txt p,.card .txt q{grid-column:1}
+.card .txt .num{grid-column:2;grid-row:1}
+.card .txt p{color:var(--soft);font-size:16px}
+
+.card .pic{order:-1;border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);aspect-ratio:16/10}
+.card .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.card .pic img.fit{object-fit:contain;padding:16%}
+.card q{display:block;margin-top:8px;color:var(--ink);font-size:15px;quotes:"\201C" "\201D"}
+.card q::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--orange);vertical-align:1px}
+
+/* ---- how it works: a dotted timeline down the page, like a day */
+.line{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:900px){.line{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.line .sticky{position:sticky;top:110px}}
+.steps{position:relative;display:grid;gap:44px;padding-left:44px}
+.steps::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;background:radial-gradient(circle,var(--soft) 1.4px,transparent 1.6px) 0 0/4px 8px repeat-y;opacity:.6}
+.step{position:relative}
+.step::before{content:"";position:absolute;left:-40px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--soft)}
+.step:last-child::before{background:var(--orange);box-shadow:none}
+.step time{display:block;font-size:13px;color:var(--dim);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.step p{color:var(--soft);max-width:52ch}
+
+/* ---- storage: days drawn as columns of dots */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:56px;align-items:stretch}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;gap:24px;padding:28px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.field label,.field .lab{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin-bottom:10px}
+.field output{font-variant-numeric:tabular-nums;color:var(--ink)}
+input[type=range]{width:100%;height:30px;margin:0;background:none;accent-color:var(--orange);cursor:pointer}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px;border-radius:999px;background:oklch(1 0 0 / 0.06)}
+.seg button{min-height:42px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;font-size:14.5px;padding:0 10px;transition:background-color 150ms ease,color 150ms ease}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.readout{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.reach b{display:block;font-weight:200;font-stretch:125%;font-size:clamp(60px,7.6vw,116px);line-height:0.9;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+.reach span{color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 24px;color:var(--soft);font-size:16px}
+.facts strong{color:var(--ink);font-weight:500}
+#bars{display:block;width:100%;height:120px;margin-top:auto}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+
+/* ---- privacy */
+.priv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:16px;margin-top:56px}
+@media(max-width:900px){.priv{grid-template-columns:minmax(0,1fr)}}
+.picker{padding:22px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.win{position:relative;display:grid;gap:4px;padding:14px;border:0;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);text-align:left;cursor:pointer;transition:box-shadow 150ms ease}
+.win .st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.win .st i{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.win .st.on i{background:var(--orange)}
+.win b{font-weight:500}
+.win small{color:var(--dim);font-size:13px}
+.win[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.why{margin-top:14px;padding:18px;border-radius:16px;background:var(--bg2);min-height:104px;color:var(--soft)}
+.why b{color:var(--ink);font-weight:500}
+.clips{display:grid;gap:16px}
+.clipcard{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px;align-items:center;padding:18px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:560px){.clipcard{grid-template-columns:minmax(0,1fr)}}
+.clipcard img{display:block;width:100%;border-radius:14px}
+.clipcard p{color:var(--soft);font-size:16px}
+
+/* ---- keys */
+.keylist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:48px}
+.keylist div{display:flex;align-items:center;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}
+.keylist span{flex:1;margin-left:8px;color:var(--soft);font-size:16px}
+@media(max-width:860px){.keylist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.keylist{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- download: the orange moment */
+.get .box{position:relative;overflow:hidden;padding:clamp(28px,5vw,64px);border-radius:32px;background:radial-gradient(circle at 1px 1px,oklch(1 0 0 / 0.1) 1px,transparent 1.3px) 0 0/8px 8px,radial-gradient(70% 100% at 100% 0%,oklch(0.68 0.21 38 / 0.45),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.get .cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+@media(max-width:900px){.get .cols{grid-template-columns:minmax(0,1fr)}}
+.warn{margin-top:18px;color:var(--soft);font-size:15px;max-width:52ch}
+.needs div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.needs span{color:var(--soft)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--soft)}
+.code{margin-top:10px;border-radius:16px;background:oklch(0.1 0.003 270);box-shadow:inset 0 0 0 1px var(--line)}
+.code .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.code button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:oklch(1 0 0 / 0.08);cursor:pointer;font-size:13px}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.7 var(--mono);color:oklch(0.9 0.003 270)}
+pre .c{color:var(--dim)}
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding:32px max(4vw,16px) 40px;color:var(--dim);font-size:15px}
+footer .brand{color:var(--ink);margin:0}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Recallr">
+  <a class="brand" href="#top"><img src="media/mark.svg" alt="">RECALLR</a>
+  <div class="links">
+    <a href="#ai">AI search</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#plans">Plans</a>
+  </div>
+  <a class="round hot" href="#get" aria-label="Download Recallr"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <figure class="film">
+      <video id="hero" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-label="Recallr finding a key in a terminal, a blue chair by its picture, and something said in a call"></video>
+      <figcaption>The real app, on made-up sample history</figcaption>
+      <button class="round toggle" type="button" id="playToggle" aria-label="Pause the video"></button>
+    </figure>
+    <div class="statement">
+      <h1>Find anything you have seen or heard on your PC. <span class="grey">Privately, in a keystroke.</span></h1>
+      <p>Recallr keeps an encrypted, searchable memory of your screen and sound, only on this PC. Press <kbd>Alt</kbd> <kbd>Space</kbd> and type what you remember.</p>
+      <div class="ctas">
+        <a class="pill hot" href="#get"><span class="ar"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><span>Download for Windows<small>Windows 11, 64-bit</small></span></a>
+        <a class="pill" href="#privacy"><span class="ar"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><span>How it stays private</span></a>
+      </div>
+    </div>
+  </div>
+  <span class="word" aria-hidden="true">RECALL<b>R</b></span>
+</header>
+
+<section class="band" id="ai">
+  <div class="wrap ai-wrap">
+    <div>
+      <h2>Ask it. <span class="grey">It shows you.</span></h2>
+      <p class="lede">AI search answers questions about anything you have seen or heard, like “what was my API key?”, and opens the screen it found. It runs on this PC: your history is never sent anywhere to be read.</p>
+      <ul class="ticks">
+        <li>Quotes keys, codes and numbers exactly as they were on screen</li>
+        <li>Numbers its sources; click one to see that moment</li>
+        <li>Press <kbd>Ctrl</kbd> <kbd>Enter</kbd> in the bar to ask</li>
+      </ul>
+    </div>
+    <figure class="ai-shot"><img src="media/ai.jpg" alt="Recallr answering what was my API key with the exact key, beside the terminal it came from, outlined in orange dots" loading="lazy"><figcaption>A real answer on made-up sample history</figcaption></figure>
+  </div>
+</section>
+
+<section class="band dots" id="features">
+  <div class="wrap">
+    <h2>Find it by what you remember. <span class="grey">All of it on this PC.</span></h2>
+    <div class="cards">
+      <article class="card"><div class="txt"><h3>Exact words</h3><p>Part of a key, an error code, a file name, given to the letter.</p><q>FAKE51</q><span class="num">01.</span></div><div class="pic"><img src="media/key.jpg" alt="The full API key found in a terminal, outlined in orange dots" loading="lazy"></div></article>
+      <article class="card"><div class="txt"><h3>Pictures</h3><p>Describe what you saw, even with no words on screen.</p><q>a blue chair</q><span class="num">02.</span></div><div class="pic"><img src="media/picture.jpg" alt="A shop page with a blue chair, found by its picture" loading="lazy"></div></article>
+      <article class="card"><div class="txt"><h3>What was said</h3><p>Speech becomes text, then the recording is deleted.</p><q>new launch date</q><span class="num">03.</span></div><div class="pic"><img src="media/speech.jpg" alt="What was said in a meeting, found by its meaning" loading="lazy"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap line">
+    <div class="sticky">
+      <h2>A day, <span class="grey">kept as dots.</span></h2>
+      <p class="lede">Recallr runs quietly from the tray. It opens in about 45 ms on the developer’s PC, and the heavy work waits until it is plugged in.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><time>Every 2 seconds</time><h3>It notices a change</h3><p>The screen is compared with the last one and skipped if almost nothing moved. Only the changed part is stored.</p></div>
+      <div class="step"><time>As it is saved</time><h3>It reads the text</h3><p>Apps that share their text give it exactly. Everything else is read with Windows’ own text recognition.</p></div>
+      <div class="step"><time>When plugged in</time><h3>It understands it</h3><p>Pictures and text are indexed by meaning, and speech becomes text, by models that run on this PC.</p></div>
+      <div class="step"><time>Alt + Space</time><h3>You find it again</h3><p>Type what you remember. The moment lights up in orange, ready to copy or open.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dots" id="storage">
+  <div class="wrap">
+    <h2>See how far back <span class="grey">your memory goes.</span></h2>
+    <p class="lede">History is kept for as long as you choose, in as much space as you choose. When either limit is reached, the oldest moments go first.</p>
+    <div class="calc">
+      <form class="controls" id="calc" onsubmit="return false">
+        <div class="field"><label for="hrs">Hours at the computer each day <output id="hrsOut" for="hrs"></output></label><input id="hrs" type="range" min="1" max="16" step="1" value="8"></div>
+        <div class="field"><span class="lab" id="busyLab">What is usually on screen</span>
+          <div class="seg" role="radiogroup" aria-labelledby="busyLab" id="busy">
+            <button type="button" role="radio" data-v="450" aria-checked="false">Reading</button>
+            <button type="button" role="radio" data-v="900" aria-checked="true">A mix</button>
+            <button type="button" role="radio" data-v="1800" aria-checked="false">Video</button>
+          </div></div>
+        <div class="field"><span class="lab" id="monLab">Screens</span>
+          <div class="seg" role="radiogroup" aria-labelledby="monLab" id="mons">
+            <button type="button" role="radio" data-v="1" aria-checked="true">One</button>
+            <button type="button" role="radio" data-v="2" aria-checked="false">Two</button>
+            <button type="button" role="radio" data-v="3" aria-checked="false">Three</button>
+          </div></div>
+        <div class="field"><label for="days">Keep history for <output id="daysOut" for="days"></output></label><input id="days" type="range" min="7" max="365" step="1" value="90"></div>
+        <div class="field"><label for="cap">Use at most <output id="capOut" for="cap"></output></label><input id="cap" type="range" min="5" max="200" step="5" value="50"></div>
+      </form>
+      <div class="readout" aria-live="polite">
+        <div class="reach"><b id="reach"></b><span>of history you can search</span></div>
+        <div class="facts"><span><strong id="perDay"></strong> each day</span><span><strong id="used"></strong> used once full</span><span id="limitBy"></span></div>
+        <canvas id="bars" aria-hidden="true"></canvas>
+        <div class="scale"><span id="oldest"></span><span>Today</span></div>
+        <p class="note">Estimates from test runs, at about 0.1 MB a saved screen. Settings shows the real figure. Sound is kept only as text, so it adds almost nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>What stays out, <span class="grey">stays out.</span></h2>
+    <p class="lede">A memory of your screen is only useful if you can trust it. Pick a window to see whether Recallr would keep it.</p>
+    <div class="priv">
+      <div class="picker">
+        <div class="wins" id="wins"></div>
+        <p class="why" id="whyText" role="status"></p>
+      </div>
+      <div class="clips">
+        <div class="clipcard"><img src="media/secrets.gif" alt="A terminal found by search, with the line holding the key blacked out" loading="lazy"><div><h3>Hide secrets</h3><p>Optional rules black out API keys, passwords and card numbers before anything is saved.</p></div></div>
+        <div class="clipcard"><img src="media/forget.gif" alt="Deleting everything in Settings, then an empty day" loading="lazy"><div><h3>Yours to delete</h3><p>The last 10 minutes, the last hour, today or everything, permanently. Nothing is ever uploaded, and the history is encrypted.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dots" id="keys">
+  <div class="wrap">
+    <h2>Made for the keyboard. <span class="grey">Opens instantly.</span></h2>
+    <div class="keylist">
+      <div><kbd>Alt</kbd><kbd>Space</kbd><span>Open or close the bar</span></div>
+      <div><kbd>↑</kbd><kbd>↓</kbd><span>Move between results</span></div>
+      <div><kbd>Tab</kbd><kbd>←</kbd><kbd>→</kbd><span>Step through time</span></div>
+      <div><kbd>Ctrl</kbd><kbd>C</kbd><span>Copy the matched text</span></div>
+      <div><kbd>Enter</kbd><span>Open the full screenshot</span></div>
+      <div><kbd>Space</kbd><span>See the whole screen</span></div>
+      <div><kbd>Ctrl</kbd><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>All, seen or heard</span></div>
+      <div><kbd>Page Up</kbd><span>An earlier day</span></div>
+      <div><kbd>Ctrl</kbd><kbd>,</kbd><span>Settings</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dots" id="plans">
+  <div class="wrap">
+    <h2>Free on your PC. <span class="grey">Years of history in Pro.</span></h2>
+    <p class="lede">Everything Recallr does is free and stays on your PC. Pro and Ultra will keep older history in an end-to-end encrypted cloud archive, so your disk stays free. They are not available yet.</p>
+    <div class="plans">
+      <div class="plan current"><span class="badge">Available now</span><h3>Free</h3><p class="price">$0</p><ul><li>Screen and sound memory</li><li>AI search on this PC</li><li>History as far as your disk allows</li></ul><a class="pill hot" href="#get"><span class="ar"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><span>Download</span></a></div>
+      <div class="plan"><span class="badge">Coming soon</span><h3>Pro</h3><p class="price">$5<small> a month, or $48 a year</small></p><ul><li>250 GB encrypted archive, about a year of history</li><li>Less of your disk used</li><li>Search across 3 PCs</li><li>Restore on a new PC</li></ul></div>
+      <div class="plan"><span class="badge">Coming soon</span><h3>Ultra</h3><p class="price">$12<small> a month, or $120 a year</small></p><ul><li>1 TB encrypted archive, about four years</li><li>Any number of PCs</li><li>Meeting notes and daily recaps</li><li>A larger AI search model</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:16px">The archive is encrypted on your PC before upload, with a key only you hold. Prices may change before launch.</p>
+  </div>
+</section>
+
+<section class="band get" id="get">
+  <div class="wrap box">
+    <h2>Get Recallr <span class="grey">for Windows.</span></h2>
+    <div class="cols">
+      <div>
+        <a class="pill hot" href="https://github.com/Recallr-dev/recallr/releases/latest/download/Recallr-setup.exe"><span class="ar"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg></span><span>Download Recallr-setup.exe<small>12 MB; setup downloads the AI models (about 2.2 GB)</small></span></a>
+        <p class="warn">The installer is not signed yet, so Windows may say it protected your PC: choose More info, then Run anyway. Recallr records nothing until you press Start on its welcome screen.</p>
+        <details>
+          <summary>Build it from source instead</summary>
+          <div class="code">
+            <div class="bar"><span>PowerShell, in the project folder</span><button type="button" id="copyCode">Copy</button></div>
+<pre id="cmds"><span class="c"># The AI models, about 520 MB, downloaded once and checked</span>
+powershell -ExecutionPolicy Bypass -File scripts\get-models.ps1
+<span class="c"># Build the app and its background service</span>
+cargo build --release --workspace
+<span class="c"># Start it</span>
+target\release\recallos.exe</pre>
+          </div>
+        </details>
+      </div>
+      <div class="needs">
+        <div><span>System</span><b>Windows 11, 64-bit</b></div>
+        <div><span>Installs to</span><b>Your user folder, no admin</b></div>
+        <div><span>Downloads during setup</span><b>About 520 MB of models</b></div>
+        <div><span>Starts</span><b>When you sign in; switch off in Settings</b></div>
+        <div><span>History</span><b>90 days or 50 GB, your choice</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#top"><img src="media/mark.svg" alt="">RECALLR</a>
+  <span>A private memory of your screen and sound, for Windows.</span>
+  <span>This page has no tracking.</span>
+</footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The hero film: paused for people who ask for less motion; a button to pause it for anyone.
+const hero = $("hero");
+const PAUSE = '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>';
+const PLAY = '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l8 5-8 5z"/></svg>';
+function setPlaying(on) {
+  if (on) hero.play().catch(() => {}); else hero.pause();
+  $("playToggle").innerHTML = on ? PAUSE : PLAY;
+  $("playToggle").setAttribute("aria-label", on ? "Pause the video" : "Play the video");
+}
+setPlaying(!still());
+const nav = document.querySelector("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+$("playToggle").addEventListener("click", () => setPlaying(hero.paused));
+
+// ----------------------------------------------------------------- storage
+const MB_PER_SCREEN = 0.1;
+const pick = (id) => +document.querySelector(`#${id} [aria-checked=true]`).dataset.v;
+const gb = (n) => n >= 10 ? `${Math.round(n)} GB` : n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1024)} MB`;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+let shown = { reach: 0, span: 90 };
+function calc() {
+  const hrs = +$("hrs").value, days = +$("days").value, cap = +$("cap").value;
+  const perDay = (hrs * pick("busy") * pick("mons") * MB_PER_SCREEN * 1.1) / 1024; // +10% for text and search
+  const fits = Math.floor(cap / perDay);
+  const reach = Math.min(days, fits);
+  $("hrsOut").textContent = plural(hrs, "hour", "hours");
+  $("daysOut").textContent = plural(days, "day", "days");
+  $("capOut").textContent = `${cap} GB`;
+  $("reach").textContent = plural(reach, "day", "days");
+  $("perDay").textContent = gb(perDay);
+  $("used").textContent = gb(Math.min(cap, perDay * days));
+  $("limitBy").textContent = fits < days ? `The ${cap} GB limit is reached first` : `After ${days} days, the oldest go`;
+  const span = Math.max(days, Math.min(fits, 365), 7);
+  $("oldest").textContent = `${Math.round(span)} days ago`;
+  shown = { reach, span };
+  draw();
+}
+// A column of dots per stretch of days: kept ones white, today orange, dropped ones faint.
+function draw() {
+  const c = $("bars"), w = c.clientWidth, h = c.clientHeight, r = devicePixelRatio;
+  if (!w) return;
+  c.width = Math.round(w * r); c.height = Math.round(h * r);
+  const g = c.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  const cols = Math.max(12, Math.floor(w / 9)), step = w / cols, per = shown.span / cols;
+  const ink = getComputedStyle(document.body).color, orange = getComputedStyle(document.querySelector(".pill.hot")).backgroundColor;
+  for (let i = 0; i < cols; i++) {
+    const kept = (cols - 1 - i) * per < shown.reach, today = i === cols - 1;
+    const n = Math.max(2, Math.round((0.55 + 0.45 * Math.abs(Math.sin(i * 1.7))) * (h / 9)));
+    g.fillStyle = today ? orange : ink;
+    g.globalAlpha = today ? 1 : kept ? 0.75 : 0.14;
+    for (let k = 0; k < n; k++) { g.beginPath(); g.arc(i * step + step / 2, h - 4 - k * 9, 2, 0, 7); g.fill(); }
+  }
+}
+const sizeBars = new ResizeObserver(draw);
+sizeBars.observe($("bars"));
+for (const id of ["hrs", "days", "cap"]) $(id).addEventListener("input", calc);
+for (const id of ["busy", "mons"]) $(id).addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", x === b));
+  calc();
+});
+
+// ----------------------------------------------------------------- privacy
+const WINS = [
+  ["Chrome", "Normal window", true, "Kept. Ordinary browser windows are recorded, with their web address, so you can search by site."],
+  ["Chrome", "Incognito", false, "Left out. Private windows in Chrome, Edge and Firefox pause recording while they are on screen, even though Chrome gives them the same title as normal ones."],
+  ["1Password", "Password manager", false, "Left out. 1Password, Bitwarden, KeePass, KeePassXC, Dashlane, LastPass, NordPass, Proton Pass and Enpass are on the never-record list from the start, as are Windows sign-in prompts."],
+  ["Terminal", "Command line", true, "Kept, with its text read exactly. Turn on Hide secrets and API keys, passwords and card numbers are blacked out before the screenshot is saved."],
+  ["Payroll", "Your own rule", false, "Left out. Add your own rules: an app, words in a window title, or part of a web address. Screen and sound pause while it is visible."],
+  ["Teams call", "Sound", true, "Kept as text only: what is said becomes text and the recording is deleted. Sound is off until you turn it on, and the microphone has its own switch."],
+];
+let winAt = 1;
+function drawWins() {
+  $("wins").innerHTML = WINS.map(([name, sub, kept], i) => `<button class="win" type="button" aria-pressed="${i === winAt}" data-i="${i}"><span class="st ${kept ? "on" : ""}"><i></i>${kept ? "Kept" : "Left out"}</span><b>${esc(name)}</b><small>${esc(sub)}</small></button>`).join("");
+  const [name, sub, , why] = WINS[winAt];
+  $("whyText").innerHTML = `<b>${esc(name)}, ${esc(sub.toLowerCase())}.</b> ${esc(why)}`;
+}
+$("wins").addEventListener("click", (e) => { const b = e.target.closest(".win"); if (b) { winAt = +b.dataset.i; drawWins(); $("wins").children[winAt].focus(); } });
+
+$("copyCode").addEventListener("click", async () => {
+  const text = $("cmds").innerText.split("\n").filter((l) => l && !l.startsWith("#")).join("\n");
+  try { await navigator.clipboard.writeText(text); $("copyCode").textContent = "Copied"; } catch { $("copyCode").textContent = "Select and copy"; }
+  setTimeout(() => { $("copyCode").textContent = "Copy"; }, 2000);
+});
+
+drawWins();
+calc();
+// Sections rise in once as they come into view. Without the observer, everything shows.
+if ("IntersectionObserver" in window && !still()) {
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".band .wrap > *, .card, .plan").forEach((el) => { el.classList.add("reveal"); seen.observe(el); });
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
